@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Negarit Business Review — Insights, Trends & News</title>
+  <meta name="description" content="Negarit Business Review — business-oriented media outlet delivering insights, trends, and news in business, technology, entrepreneurship, startups, and markets." />
+
+  <style>
+    :root{
+      --bg:#358729; /* dark navy */
+      --card:#0935c6;
+      --accent:#4e1d61; /* orange */
+      --muted:#9aa7b2;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --white: #f8fafc;
+      --max-width:1200px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#071022);color:var(--white);}
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff9a57);display:flex;align-items:center;justify-content:center;font-weight:700;color:#08121a;font-size:20px;box-shadow:0 6px 18px rgba(255,107,53,0.14), inset 0 -6px 18px rgba(255,255,255,0.06);
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.2px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:14px}
+    nav a:hover{color:var(--white);background:var(--glass)}
+
+    .hero{
+      margin-top:18px;display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start;min-height:300px
+    }
+
+    .hero-card{background:linear-gradient(180deg,var(--card), rgba(11,18,32,0.6));padding:20px;border-radius:16px;box-shadow:0 6px 30px rgba(2,8,23,0.6);position:relative;overflow:hidden}
+
+    .hero .eyebrow{display:inline-block;padding:6px 10px;background:var(--glass-2);border-radius:999px;font-weight:600;font-size:12px;color:var(--accent);}
+    .hero h2{margin:12px 0 6px;font-size:28px;line-height:1.06}
+    .hero p{margin:0;color:var(--muted);font-size:15px}
+
+    /* subtle floating shapes */
+    .float-shape{position:absolute;border-radius:50%;filter:blur(30px);opacity:.12}
+    .s1{width:260px;height:260px;background:linear-gradient(90deg,#ff8a4a,#ff5a2e);top:-60px;right:-40px}
+    .s2{width:160px;height:160px;background:linear-gradient(90deg,#3dd7ff,#6a8bff);bottom:-40px;left:-40px}
+
+    /* news ticker */
+    .ticker{margin:14px 0;padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;gap:12px;align-items:center}
+    .ticker strong{color:var(--accent);font-size:13px}
+    .marquee{overflow:hidden;white-space:nowrap}
+    .marquee .track{display:inline-block;padding-left:12px;animation:marquee 18s linear infinite}
+    .marquee a{display:inline-block;margin-right:28px;color:var(--muted);font-size:14px}
+    @keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-100%)}}
+
+    /* right column cards */
+    .small-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--glass);}
+    .small-card img{width:68px;height:68px;border-radius:8px;object-fit:cover}
+    .small-card h4{margin:0;font-size:15px}
+    .small-card p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* article grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;transition:transform .28s ease, box-shadow .28s ease;cursor:pointer}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,8,23,0.6)}
+    .card .kicker{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;font-size:12px;color:var(--accent)}
+    .card h3{margin:10px 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* animated reading progress */
+    .progress-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--card);padding:8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(2,8,23,0.6);display:flex;gap:12px;align-items:center}
+    .progress{width:220px;height:8px;background:var(--glass);border-radius:999px;overflow:hidden}
+    .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#ff9a57);transition:width .3s}
+
+    footer{margin-top:34px;padding:26px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:720px){
+      .container{padding:18px}
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr}
+      nav{display:none}
+      .progress-wrap{left:auto;right:18px;transform:none}
+    }
+
+    /* small UI micro-interactions */
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff8a4a);color:#08121a;font-weight:700}
+
+    /* subtle entrance animation */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .6s ease forwards}
+    .fade-up.delay-1{animation-delay:.08s}
+    .fade-up.delay-2{animation-delay:.16s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">NB</div>
+        <div>
+          <h1>Negarit Business Review</h1>
+          <p>Insights, trends & cutting-edge business news</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Startups</a></li>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">Opinion</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="#subscribe" class="btn">Subscribe</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <main class="hero-card fade-up">
+        <span class="eyebrow">Featured</span>
+        <h2>How Ethiopian Startups Are Rethinking Growth in 2025</h2>
+        <p>From fintech adoption to energy innovations — a look at the startups driving market shifts, fundraising trends, and how founders are navigating regulatory change.</p>
+
+        <div class="ticker" style="margin-top:18px">
+          <strong>Hot</strong>
+          <div class="marquee" aria-hidden="true">
+            <div class="track">
+              <a href="#">Safaricom Ethiopia hits new milestone — 11.1M active users</a>
+              <a href="#">National ID integration: banks complete pilot phase</a>
+              <a href="#">Zenexus: Ethio Telecom launches cloud workspace devices</a>
+              <a href="#">VC funding: sector snapshot Q3</a>
+              <a href="#">Negarit Review: exclusive interview with a fintech founder</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:18px;align-items:center">
+          <a class="btn" href="#">Read the full report</a>
+          <a href="#" style="color:var(--muted);font-weight:600">Explore Topics →</a>
+        </div>
+
+        <div class="float-shape s1" aria-hidden="true"></div>
+        <div class="float-shape s2" aria-hidden="true"></div>
+      </main>
+
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <div class="small-card fade-up delay-1">
+          <img src="https://images.unsplash.com/photo-1542228262-8f0b9c9e7c4a?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="interview">
+          <div>
+            <h4>Founder's Spotlight</h4>
+            <p>One-on-one: Lessons from a second-time founder.</p>
+          </div>
+        </div>
+
+        <div class="small-card fade-up delay-2">
+          <img src="https://images.unsplash.com/photo-1542744095-291d1f67b221?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="market">
+          <div>
+            <h4>Markets Today</h4>
+            <p>How rising rates are shaping investor appetite.</p>
+          </div>
+        </div>
+
+        <div style="background:var(--glass);padding:14px;border-radius:12px">
+          <h4 style="margin:0 0 6px">Newsletter</h4>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Get weekly analysis and deep dives — delivered to your inbox.</p>
+          <form id="subscribe" onsubmit="subscribe(event)">
+            <input type="email" id="email" required placeholder="your@email.com" style="width:100%;padding:10px;border-radius:8px;border:none;background:transparent;color:var(--white);outline:1px solid rgba(255,255,255,0.03)">
+            <div style="margin-top:10px;display:flex;gap:10px">
+              <button class="btn" type="submit">Subscribe</button>
+              <button type="button" onclick="copyURL()" style="padding:10px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)">Share</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid" aria-label="Articles">
+      <article class="card fade-up">
+        <div class="kicker">Analysis</div>
+        <h3>Scaling in constrained markets: practical strategies</h3>
+        <p>Actionable playbook for founders operating where capital and talent are scarce.</p>
+      </article>
+
+      <article class="card fade-up delay-1">
+        <div class="kicker">Tech</div>
+        <h3>Cloud adoption & the SME opportunity</h3>
+        <p>How small businesses can benefit from thin client solutions and cloud workspaces.</p>
+      </article>
+
+      <article class="card fade-up delay-2">
+        <div class="kicker">Finance</div>
+        <h3>Fintech regulations: what founders need to know</h3>
+        <p>A concise summary of recent rules, compliance musts, and sandbox options.</p>
+      </article>
+
+      <article class="card fade-up">
+        <div class="kicker">Opinion</div>
+        <h3>Why thoughtful branding matters more than ever</h3>
+        <p>Brand narratives that win trust in digital-first markets.</p>
+      </article>
+
+      <article class="card fade-up delay-1">
+        <div class="kicker">Startups</div>
+        <h3>Hiring: How to build resilient teams on a budget</h3>
+        <p>Practical tips for recruiting and retaining early-stage talent.</p>
+      </article>
+
+      <article class="card fade-up delay-2">
+        <div class="kicker">Markets</div>
+        <h3>Sector snapshot: renewable energy investments</h3>
+        <p>Where capital is flowing and what to watch next.</p>
+      </article>
+    </section>
+
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <div>
+          <strong>Negarit Business Review</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Delivering business news, analysis and insight — built for leaders, founders, and innovators.</div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:center">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="progress-wrap" aria-hidden="true">
+    <div style="font-size:13px;color:var(--muted);">Reading</div>
+    <div class="progress"><i id="prog"></i></div>
+    <div style="font-size:13px;color:var(--muted);min-width:48px;text-align:right" id="percent">0%</div>
+  </div>
+
+  <script>
+    // Simple subscribe interaction (no backend) — friendly UX
+    function subscribe(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if(!email) return alert('Please enter an email');
+      alert('Thanks — we\'ll send a confirmation to ' + email + ' (demo)');
+      e.target.reset();
+    }
+
+    function copyURL(){
+      navigator.clipboard?.writeText(location.href).then(()=>{
+        alert('Page URL copied to clipboard')
+      }).catch(()=>alert('Copy failed'))
+    }
+
+    // reading progress (based on scroll)
+    const prog = document.getElementById('prog');
+    const pct = document.getElementById('percent');
+    window.addEventListener('scroll', ()=>{
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const sc = Math.max(0, Math.min(1, window.scrollY / total));
+      const w = Math.round(sc*100);
+      prog.style.width = w + '%';
+      pct.textContent = w + '%';
+    });
+
+    // small accessibility improvement: pause marquee when focused
+    const track = document.querySelector('.marquee .track');
+    const marquee = document.querySelector('.marquee');
+    marquee.addEventListener('mouseover', ()=>track.style.animationPlayState='paused');
+    marquee.addEventListener('mouseout', ()=>track.style.animationPlayState='running');
+
+    // progressive reveal for .fade-up
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const els = document.querySelectorAll('.fade-up');
+      els.forEach((el,i)=>{el.style.animationDelay = (i*60)+'ms'; el.classList.add('visible')});
+    });
+  </script>
+</body>
+</html>

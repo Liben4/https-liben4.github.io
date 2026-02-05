@@ -75,6 +75,7 @@
     .card .kicker{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;font-size:12px;color:var(--accent)}
     .card h3{margin:10px 0 6px;font-size:18px}
     .card p{margin:0;color:var(--muted);font-size:14px}
+    .events-opinion{margin-top:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:stretch}
 
     /* animated reading progress */
     .progress-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--card);padding:8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(2,8,23,0.6);display:flex;gap:12px;align-items:center}
@@ -92,6 +93,7 @@
       .container{padding:18px}
       .hero{grid-template-columns:1fr;}
       .grid{grid-template-columns:1fr}
+      .events-opinion{grid-template-columns:1fr}
       nav{display:none}
       .progress-wrap{left:auto;right:18px;transform:none}
     }
@@ -228,6 +230,60 @@
         <h3>Sector snapshot: renewable energy investments</h3>
         <p>Where capital is flowing and what to watch next.</p>
       </article>
+    </section>
+
+    <section class="grid" aria-label="Data spotlight">
+      <article class="card fade-up">
+        <div class="kicker">Data</div>
+        <h3>Quarterly pulse: 2025 Q1 indicators</h3>
+        <p>Exports up 7.4%, remittances steady, and SME credit growth shows early momentum.</p>
+      </article>
+
+      <article class="card fade-up delay-1">
+        <div class="kicker">Insight</div>
+        <h3>Investor sentiment gauge</h3>
+        <p>Confidence improves as policy clarity and FX access stabilize for priority sectors.</p>
+      </article>
+
+      <article class="card fade-up delay-2">
+        <div class="kicker">Brief</div>
+        <h3>Market movers to watch</h3>
+        <p>Telecom upgrades, logistics partnerships, and energy tenders reshaping the pipeline.</p>
+      </article>
+    </section>
+
+    <section class="events-opinion" aria-label="Events and opinion">
+      <div class="hero-card fade-up">
+        <span class="eyebrow">Upcoming Events</span>
+        <h2>Leadership briefings & founder meetups</h2>
+        <p>Join expert roundtables and pitch clinics focused on fintech, agribusiness, and climate tech.</p>
+        <div style="display:grid;gap:12px;margin-top:14px">
+          <div class="small-card" style="background:rgba(255,255,255,0.03)">
+            <div>
+              <h4>April 22 • Addis Founders Forum</h4>
+              <p>Networking, angel office hours, and growth playbooks.</p>
+            </div>
+          </div>
+          <div class="small-card" style="background:rgba(255,255,255,0.03)">
+            <div>
+              <h4>May 9 • SME Finance Roadshow</h4>
+              <p>Access to credit, underwriting trends, and lender Q&amp;A.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up delay-1" style="height:100%">
+        <div class="kicker">Editorial</div>
+        <h3>What to do next</h3>
+        <p>Build a clear 90-day plan with one revenue lever, one efficiency win, and one strategic partnership.</p>
+        <ul style="margin:14px 0 0;padding-left:18px;color:var(--muted);display:grid;gap:8px">
+          <li>Map the top 3 customers by margin and engagement.</li>
+          <li>Set a weekly cadence for metrics and decision reviews.</li>
+          <li>Secure a pilot with one anchor partner.</li>
+        </ul>
+        <a class="btn" href="#" style="margin-top:14px;display:inline-block">Get the playbook</a>
+      </div>
     </section>
 
 
